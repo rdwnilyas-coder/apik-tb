@@ -1,0 +1,8 @@
+# Aplikasi KPI TBC Kota Bandung — dependensi (offline desktop)
+PySide6>=6.6,<7
+PySide6-Fluent-Widgets>=1.5.0      # import sebagai `qfluentwidgets` (⚠ GPLv3 non-komersial)
+pandas>=2.0
+python-calamine>=0.2        # pembaca Excel cepat (Rust); baca .xls besar/bermasalah & .xlsx ~3x lebih cepat
+openpyxl>=3.1               # fallback .xlsx
+# xlrd hanya fallback terakhir untuk .xls lama:
+xlrd>=2.0

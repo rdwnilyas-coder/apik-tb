@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data.db
+_appdata/
+.DS_Store
+/build/
+/dist/
+*.xlsx
+KPI/

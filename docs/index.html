@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APIK-TB — Unduh Aplikasi</title>
 <meta name="description" content="APIK-TB: Aplikasi Pemantauan Indikator Kinerja Tuberkulosis Kota Bandung — aplikasi desktop offline.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
   :root{
     --bg:#f4f6fb; --card:#ffffff; --fg:#13203a;
@@ -27,9 +29,8 @@
     line-height:1.55;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin:0 auto;padding:48px 16px 64px}
   header{text-align:center;margin-bottom:36px}
-  .logo{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand-d));
-    display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px;
-    letter-spacing:.5px;box-shadow:var(--shadow);margin-bottom:18px}
+  .appicon{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow);
+    display:inline-block;margin-bottom:16px;object-fit:contain}
   h1{font-size:30px;margin:.1em 0 .15em;letter-spacing:-.01em}
   .sub{color:var(--muted);font-size:16px;margin:0 auto;max-width:48ch}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
@@ -54,13 +55,20 @@
   .links{text-align:center;color:var(--muted);font-size:14px}
   .links a{color:var(--brand);text-decoration:none}
   .links a:hover{text-decoration:underline}
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-height:1.7}
+  .partners{text-align:center;margin-top:40px}
+  .plabel{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;
+    letter-spacing:.08em;font-weight:700;margin-bottom:14px}
+  .prow{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+  .prow .chip{background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 18px;display:inline-flex;align-items:center;box-shadow:var(--shadow)}
+  .prow img{height:46px;width:auto;display:block}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">APIK</div>
+    <img class="appicon" src="icon.png" alt="Ikon APIK-TB">
     <h1>APIK-TB</h1>
     <p class="sub">Aplikasi Pemantauan Indikator Kinerja Tuberkulosis Kota Bandung — aplikasi desktop <strong>offline</strong> untuk mengolah ekspor SITB menjadi 15 indikator kinerja program TBC.</p>
   </header>
@@ -112,6 +120,14 @@
     <a href="https://github.com/rdwnilyas-coder/apik-tb">github.com/rdwnilyas-coder/apik-tb</a>
     · <a href="https://github.com/rdwnilyas-coder/apik-tb/releases/latest">Semua rilis</a>
   </p>
+
+  <div class="partners">
+    <span class="plabel">Didukung oleh</span>
+    <div class="prow">
+      <span class="chip"><img src="unpad_rc3id.png" alt="RC3ID — Universitas Padjadjaran"></span>
+      <span class="chip"><img src="dinkes_kota_bandung.png" alt="Dinas Kesehatan Kota Bandung"></span>
+    </div>
+  </div>
 
   <footer>
     Universitas Padjadjaran — RC3ID · bekerja sama dengan Dinas Kesehatan Kota Bandung<br>

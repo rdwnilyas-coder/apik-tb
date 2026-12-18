@@ -6,6 +6,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write          # perlu untuk publish Release
+
 jobs:
   build:
     runs-on: windows-latest
@@ -26,9 +29,25 @@ jobs:
       - name: Build EXE (PyInstaller)
         run: pyinstaller apik_tb.spec
 
+      - name: Package into zip
+        shell: pwsh
+        run: Compress-Archive -Path dist/APIK-TB -DestinationPath APIK-TB-windows.zip -Force
+
+      # Artifact (cadangan, hangus 14 hari) — tetap ada di halaman run
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: APIK-TB-windows
-          path: dist/APIK-TB
+          path: APIK-TB-windows.zip
           retention-days: 14
+
+      # Release PERMANEN (link tetap, tak kedaluwarsa): tag windows-latest
+      - name: Publish to Release (permanen)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows-latest --cleanup-tag --yes || true
+          gh release create windows-latest APIK-TB-windows.zip \
+            --title "APIK-TB (Windows) — build terbaru" \
+            --notes "Build otomatis dari commit terbaru di main. Unduh APIK-TB-windows.zip, ekstrak, jalankan folder APIK-TB → APIK-TB.exe. Aplikasi offline (air-gapped)."
